@@ -4,7 +4,6 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     {{ hugo.Generator }}
-    
 
     <title>{{ if not .IsHome }}{{ .Title }} / {{ end }}{{ .Site.Title }}</title>
     <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.metaDescription }}{{ else }}{{ .Page.Summary }}{{ end }}" />
@@ -38,11 +37,11 @@
     {{ end }}
     
     <footer>
-      <p>Questions, thoughts? <em>I'd love to hear from you!</em> Get in touch with me at <a href="mailto:mail@koendejong.net">mail@koendejong.net</a>.</p>
+      <p>Questions, thoughts? <em>I'd love to hear from you!</em> <br>
+        <a href="/contact/">Get in touch with me!</a></p>
       <nav>
         <ul class="reset">
           <li>&copy; <span id="year">2022</span> - Koen de Jong</li>
-          <li><a href="/about/">About me</a></li>
           <li><a href="https://github.com/koenjdejong/"><i class="fab fa-github"></i></a></li>
           <li class="cut-off-shadow-hack"><input type="checkbox" id="theme-switch" class="theme-switch"><label for="theme-switch" class="switch-label"></label></li>
         </ul>
