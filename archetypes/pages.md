@@ -1,8 +1,6 @@
 ---
 title: "{{ .TranslationBaseName }}"
-subtitle: 
+subtitle: "{{ .TranslationBaseName }}"
 slug: "{{ .TranslationBaseName }}"
-date: "{{ .Date }}"
-lastmod: "{{ .Date }}"
-draft: true
+draft: false
 ---
