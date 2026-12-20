@@ -9,7 +9,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-metaDescription = "Koen de Jong from Enschede: Product Lead at InniQ (Innico) and University of Twente MSc Computer Science (Cybersecurity) graduate."
+metaDescription = "Koen de Jong: Product Lead at InniQ (Innico, Enschede) and University of Twente MSc Computer Science (Cybersecurity) graduate."
 
 [permalinks]
 pages = "/:slug/"

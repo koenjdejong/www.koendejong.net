@@ -5,7 +5,6 @@ slug: "about"
 draft: false
 ---
 
-I grew up playing field hockey and tennis. 
 I was always interested in technology and computers, so I started out with [Python Turtle](https://docs.python.org/3/library/turtle.html) to create simple drawings and games.
 This led to some simple websites in HTML and CSS, hosted on my own Raspberry Pi. You can find them on my [GitHub profile](https://github.com/koenjdejong). The Raspberry Pi eventually needed to be replaced by a more powerful server, which I still use to host some of my projects.
 
