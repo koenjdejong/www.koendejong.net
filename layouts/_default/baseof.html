@@ -1,19 +1,78 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     {{ hugo.Generator }}
 
-    <title>{{ if not .IsHome }}{{ .Title }} / {{ else}} Home / {{ end }}{{ .Site.Title }}</title>
-    <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.metaDescription }}{{ else }}{{ .Page.Summary }}{{ end }}" />
+    {{ $title := printf "%s / %s" .Title .Site.Title }}
+    {{ if .IsHome }}{{ $title = printf "Home / %s" .Site.Title }}{{ end }}
+    {{ $description := .Site.Params.metaDescription }}
+    {{ if not .IsHome }}
+      {{ if .Summary }}
+        {{ $description = .Summary | plainify }}
+      {{ else if .Params.subtitle }}
+        {{ $description = .Params.subtitle }}
+      {{ end }}
+    {{ end }}
+    {{ $ogImage := "/img/profile-picture.jpg" | absURL }}
+    {{ if and .Params.images .Params.images.header .Params.images.header.src }}
+      {{ $ogImage = .Params.images.header.src | absURL }}
+    {{ end }}
+
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:description" content="{{ $description }}" />
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:description" content="{{ $description }}" />
+    <meta name="twitter:image" content="{{ $ogImage }}" />
+
+    {{ if .IsHome }}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "{{ .Site.Title }}",
+        "url": "{{ .Site.BaseURL }}",
+        "image": "{{ "/img/profile-picture.jpg" | absURL }}",
+        "sameAs": [
+          "https://github.com/koenjdejong/",
+          "https://www.linkedin.com/in/koenjdejong/"
+        ]
+      }
+    </script>
+    {{ end }}
 
     <link rel="manifest" href="/img/site.webmanifest">
-    <link rel="shortcut icon" href="/img/favicon.ico">
-    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+    <meta name="theme-color" content="#d6d6d6" id="theme-color-meta">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#232327' : '#d6d6d6');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/css/style.css">
 </head>
   <body>
@@ -32,16 +91,18 @@
         <a href="/contact/">Get in touch with me!</a></p>
       <nav>
         <ul class="reset">
-          <li>&copy; <span id="year">2025</span> - Koen de Jong</li>
-          <li><a href="https://github.com/koenjdejong/"><i class="fab fa-github"></i></a></li>
-          <li class="cut-off-shadow-hack"><input type="checkbox" id="theme-switch" class="theme-switch">
-            <label for="theme-switch" class="switch-label"></label>
+          <li>&copy; <span id="year">{{ now.Year }}</span> - Koen de Jong</li>
+          <li><a href="https://github.com/koenjdejong/" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+          <li class="cut-off-shadow-hack"><input type="checkbox" id="theme-switch" class="theme-switch" aria-label="Toggle dark mode">
+            <label for="theme-switch" class="switch-label" title="Toggle dark mode"></label>
           </li>
         </ul>
       </nav>
     </footer>
 
-    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    {{ if .IsHome }}
+    <script src="https://unpkg.com/typewriter-effect@3.3.0/dist/core.js"></script>
+    {{ end }}
     <script src="/js/script.js"></script>
   </body>
 </html>

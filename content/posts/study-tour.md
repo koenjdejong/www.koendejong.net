@@ -8,7 +8,7 @@ date: 2024-09-23
 images:
   header:
     src: "/img/posts/study-tour/melbourne.jpg"
-    alt: "Photo of taken in the Melbourne Skydeck"
+    alt: "Photo taken in the Melbourne Skydeck"
     caption: "Melbourne Skydeck"
   content: 
     src: "/img/posts/study-tour/aarnet.jpg"

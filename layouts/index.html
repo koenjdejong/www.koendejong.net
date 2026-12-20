@@ -5,24 +5,23 @@
 </div>
 <div class="intro">
     <div>
-        <img src="/img/profile-picture.jpg" alt="Photo of Koen de Jong"/>
+        <img src="/img/profile-picture.jpg" alt="Photo of Koen de Jong" width="799" height="1061"/>
         <ul style="display: flex" class="reset social-links">
-            <li><a href="https://github.com/koenjdejong/" title="GitHub"><i class="fab fa-github"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/koenjdejong/" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
-            <li><a href="mailto:contact@koendejong.net" title="Email"><i class="fa-solid fa-envelope"></i></a></li>
+            <li><a href="https://github.com/koenjdejong/" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/koenjdejong/" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+            <li><a href="mailto:contact@koendejong.net" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
         </ul>
     </div>
     <div>
-        <p>{{ .Content }}</p>
+        {{ .Content }}
     </div>
 </div>
 
 <hr>
 <div>
     <div style="text-align: center">
-        <p>I am a:
+        <p>I am a:</p>
         <div style="font-size: 2rem" id="typewriter"></div>
-        </p>
         <p><a href="/about/">More about me</a> / <a href="/posts/">What I have been up to</a></p>
     </div>
 </div>
@@ -32,9 +31,7 @@
     <div style="text-align: center">
         <p style="font-size: 2rem">Featured posts:</p>
         <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem">
-            <!-- List first 5 posts -->
-            {{ range first 5 (where .Site.Pages "Section" "posts") }}
-                {{ if eq .Params.featured true }}
+            {{ range first 5 (where (where .Site.RegularPages "Section" "posts") "Params.featured" true) }}
                 <div style="display: flex; flex-direction: column; gap: 0.1rem">
                     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
                     <i style="font-size: 0.875rem;">{{ .Params.date.Format "January 2006" }}</i>
@@ -42,7 +39,6 @@
                         {{ .Params.subtitle }}
                     </span>
                 </div>
-                {{ end }}
             {{ end }}
         </div>
         <div style="margin-top: 3rem">

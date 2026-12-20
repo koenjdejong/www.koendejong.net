@@ -1,20 +1,22 @@
 // create homepage typewriter effect
 const typewriterElement = document.getElementById('typewriter');
-const typewriter = new Typewriter(typewriterElement, {
-    loop: true,
-    cursor: '_',
-    delay: 70
-});
+if (typewriterElement && typeof Typewriter !== 'undefined') {
+    const typewriter = new Typewriter(typewriterElement, {
+        loop: true,
+        cursor: '_',
+        delay: 70
+    });
 
-typewriter.typeString('Student')
-    .pauseFor(2000)
-    .deleteAll()
-    .typeString('Software engineer')
-    .pauseFor(2000)
-    .deleteAll()
-    .typeString('Developer')
-    .pauseFor(2000)
-    .start();
+    typewriter.typeString('Student')
+        .pauseFor(2000)
+        .deleteAll()
+        .typeString('Software engineer')
+        .pauseFor(2000)
+        .deleteAll()
+        .typeString('Developer')
+        .pauseFor(2000)
+        .start();
+}
 
 
 
@@ -37,20 +39,25 @@ links.forEach(link => {
 
 
 // Set current year for footer
-document.getElementById('year').innerHTML = String(new Date().getFullYear());
+const yearElement = document.getElementById('year');
+if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
+}
 
 
 
 // Enable theme switching in footer
 const themeSwitch = document.querySelector('.theme-switch');
-if (localStorage.getItem('theme')) {
-    themeSwitch.checked = localStorage.getItem('theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', localStorage.getItem('theme'));
-} else if (matchMedia('(prefers-color-scheme: dark)').matches){
-    themeSwitch.checked = true;
-    document.documentElement.setAttribute('data-theme', 'dark');
+const themeColorMeta = document.getElementById('theme-color-meta');
+const currentTheme = document.documentElement.getAttribute('data-theme');
+if (themeSwitch) {
+    themeSwitch.checked = currentTheme === 'dark';
+    themeSwitch.addEventListener('change', function(e) {
+        const nextTheme = e.currentTarget.checked ? 'dark' : 'light';
+        localStorage.setItem('theme', nextTheme);
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', nextTheme === 'dark' ? '#232327' : '#d6d6d6');
+        }
+    });
 }
-themeSwitch.addEventListener('change', function(e) {
-    localStorage.setItem('theme', e.currentTarget.checked ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', localStorage.getItem('theme'));
-});

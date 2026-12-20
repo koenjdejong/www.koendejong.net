@@ -12,7 +12,7 @@ metaDescription = "This is the personal website of Koen de Jong. I am a computer
 
 [permalinks]
 pages = "/:slug/"
-posts = "/posts/:slug/"
+posts = "/posts/:slugorcontentbasename/"
 
 [taxonomies]
 tag = "tags"

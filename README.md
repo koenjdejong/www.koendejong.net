@@ -13,5 +13,5 @@ This project uses the following frameworks and libraries:
 - TypeWriter.js, for the typing effect on the homepage
 
 ### Todos
-- [ ] Convert profile pic to smaller image size
-- [ ] Add Favicons
+- [x] Convert profile pic to smaller image size
+- [x] Add Favicons

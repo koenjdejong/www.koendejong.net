@@ -2,7 +2,7 @@
 title: "{{ .TranslationBaseName }}"
 subtitle: "{{ .TranslationBaseName }}"
 slug: "{{ .TranslationBaseName }}"
-start: "{{ .Date }}"
+date: "{{ .Date }}"
 draft: false
 featured: false
 images:

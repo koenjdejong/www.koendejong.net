@@ -59,7 +59,7 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font: var(--text-2)/1.6 'Inter', sans-serif;
+  font: var(--text-2)/1.6 'Montserrat', sans-serif;
   margin: var(--space-4) auto;
   padding: 0 var(--space-1);
   box-sizing: border-box;
@@ -113,7 +113,7 @@ p {
 h1,
 h2,
 h3 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 600;
 }
 
