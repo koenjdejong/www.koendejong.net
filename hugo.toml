@@ -6,9 +6,10 @@ defaultContentLanguage = "en"
 
 enableEmoji = true
 enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
 
 [params]
-metaDescription = "This is the personal website of Koen de Jong. I am a computer science student at the University of Twente passionate about new technologies and sustainability"
+metaDescription = "Personal website of Koen de Jong — MSc Computer Science (Cybersecurity) graduate from the University of Twente and Product Lead at Inniq (Innico)."
 
 [permalinks]
 pages = "/:slug/"

@@ -47,7 +47,7 @@ if (yearElement) {
 
 
 // Enable theme switching in footer
-const themeSwitch = document.querySelector('.theme-switch');
+const themeSwitch = document.querySelector('.theme-toggle__input');
 const themeColorMeta = document.getElementById('theme-color-meta');
 const currentTheme = document.documentElement.getAttribute('data-theme');
 if (themeSwitch) {
@@ -57,7 +57,7 @@ if (themeSwitch) {
         localStorage.setItem('theme', nextTheme);
         document.documentElement.setAttribute('data-theme', nextTheme);
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', nextTheme === 'dark' ? '#232327' : '#d6d6d6');
+            themeColorMeta.setAttribute('content', nextTheme === 'dark' ? '#232327' : '#f8f8fa');
         }
     });
 }

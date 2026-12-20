@@ -5,10 +5,21 @@
 {{ partial "article" . }}
 
 {{ range .Pages }}
-<article>
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-  <i style="font-size: 1rem">{{ .Params.date.Format "January 2006" }}</i>
-  <span style="color: var(--color-text-secondary)" class="article-details">{{ .Params.subtitle }}</span>
+{{ $post := . }}
+<article class="post-card">
+  <div class="post-card__body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <i style="font-size: 1rem">{{ .Params.date.Format "January 2006" }}</i>
+    <span style="color: var(--color-text-secondary)" class="meta">{{ .Params.subtitle }}</span>
+  </div>
+  {{ $thumb := .Params.images.thumbnail | default .Params.images.header }}
+  {{ with $thumb }}
+    {{ if .src }}
+    <a href="{{ $post.RelPermalink }}" class="post-card__thumb" aria-label="{{ $post.Title }}">
+      <img src="{{ .src }}" alt="{{ .alt | default $post.Title }}" loading="lazy" />
+    </a>
+    {{ end }}
+  {{ end }}
 </article>
 {{ end }}
 

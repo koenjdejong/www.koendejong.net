@@ -1,14 +1,14 @@
 {{ define "main" }}
 <div style="text-align: center">
     <h1>{{ .Title }}</h1>
-    <span style="font-size: 1.5rem" class="article-details">{{ .Params.subtitle }}</span>
+    <span style="font-size: 1.5rem" class="meta">{{ .Params.subtitle }}</span>
 </div>
-<div class="intro">
+<div class="hero">
     <div>
-        <img src="/img/profile-picture.jpg" alt="Photo of Koen de Jong" width="799" height="1061"/>
-        <ul style="display: flex" class="reset social-links">
-            <li><a href="https://github.com/koenjdejong/" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/koenjdejong/" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+        <img class="hero__photo" src="/img/profile-picture.jpg" alt="Photo of Koen de Jong" width="799" height="1061"/>
+        <ul style="display: flex" class="list-reset social-list">
+            <li><a href="https://github.com/koenjdejong/" title="GitHub" aria-label="GitHub" rel="me"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/koenjdejong/" title="LinkedIn" aria-label="LinkedIn" rel="me"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
             <li><a href="mailto:contact@koendejong.net" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
         </ul>
     </div>
