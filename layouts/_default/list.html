@@ -1,0 +1,17 @@
+{{ define "main" }}
+
+{{ partial "home-arrow" . }}
+
+{{ partial "article" . }}
+
+{{ range .Pages }}
+<article class="post-card">
+  <div class="post-card__body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.date }}<i style="font-size: 1rem">{{ .Format "January 2006" }}</i>{{ end }}
+    <span style="color: var(--color-text-secondary)" class="meta">{{ .Params.subtitle }}</span>
+  </div>
+</article>
+{{ end }}
+
+{{ end }}
