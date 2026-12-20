@@ -7,13 +7,13 @@ if (typewriterElement && typeof Typewriter !== 'undefined') {
         delay: 70
     });
 
-    typewriter.typeString('Student')
+    typewriter.typeString('Product builder')
         .pauseFor(2000)
         .deleteAll()
         .typeString('Software engineer')
         .pauseFor(2000)
         .deleteAll()
-        .typeString('Developer')
+        .typeString('Privacy researcher')
         .pauseFor(2000)
         .start();
 }
