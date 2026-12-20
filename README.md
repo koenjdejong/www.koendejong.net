@@ -4,7 +4,7 @@ ___
 ___
 
 ## Description
-This repository contains my personal website, currently live [here](https://www.koendejong.net/).
+This repository contains my personal website, currently live [here](https://koendejong.net/).
 
 ### Libraries & Frameworks
 This project uses the following frameworks and libraries:
