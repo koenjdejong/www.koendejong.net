@@ -115,10 +115,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/css/style.css">
 </head>
   <body>
+    <header class="site-nav{{ if .IsHome }} site-nav--home{{ end }}">
+      {{ if not .IsHome }}<a class="site-nav__brand" href="/">{{ .Site.Title }}</a>{{ end }}
+      <nav aria-label="Main navigation">
+        <ul class="list-reset site-nav__links">
+          <li><a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a></li>
+          <li><a href="/posts/"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>Posts</a></li>
+          <li><a href="/contact/"{{ if eq .RelPermalink "/contact/" }} aria-current="page"{{ end }}>Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <main>
       {{ block "main" . }}{{ end }}
     </main>
@@ -135,7 +145,7 @@
       <nav>
         <ul class="list-reset">
           <li>&copy; <span id="year">{{ now.Year }}</span> - Koen de Jong</li>
-          <li><a href="https://github.com/koenjdejong/" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/koenjdejong/" aria-label="GitHub" title="GitHub">{{ partial "icon" "github" }}</a></li>
           <li class="theme-toggle"><input type="checkbox" id="theme-switch" class="theme-toggle__input" aria-label="Toggle dark mode">
             <label for="theme-switch" class="theme-toggle__label" title="Toggle dark mode"></label>
           </li>
