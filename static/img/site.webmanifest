@@ -1,0 +1,16 @@
+{
+  "name": "Koen de Jong",
+  "short_name": "Koen de Jong",
+  "description": "Personal website of Koen de Jong — computer science, cybersecurity, and software engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#232327",
+  "theme_color": "#232327",
+  "icons": [
+    {
+      "src": "/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
