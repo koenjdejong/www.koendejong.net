@@ -1,6 +1,7 @@
 // create homepage typewriter effect
 const typewriterElement = document.getElementById('typewriter');
-if (typewriterElement && typeof Typewriter !== 'undefined') {
+if (typewriterElement && typeof Typewriter !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typewriterElement.textContent = '';
     const typewriter = new Typewriter(typewriterElement, {
         loop: true,
         cursor: '_',
@@ -10,10 +11,10 @@ if (typewriterElement && typeof Typewriter !== 'undefined') {
     typewriter.typeString('Product builder')
         .pauseFor(2000)
         .deleteAll()
-        .typeString('Software engineer')
+        .typeString('Tinkerer')
         .pauseFor(2000)
         .deleteAll()
-        .typeString('Privacy researcher')
+        .typeString('Privacy engineer')
         .pauseFor(2000)
         .start();
 }

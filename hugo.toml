@@ -9,12 +9,8 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-metaDescription = "Personal website of Koen de Jong — MSc Computer Science (Cybersecurity) graduate from the University of Twente and Product Lead at Inniq (Innico)."
+metaDescription = "Koen de Jong from Enschede: Product Lead at InniQ (Innico) and University of Twente MSc Computer Science (Cybersecurity) graduate."
 
 [permalinks]
 pages = "/:slug/"
 posts = "/posts/:slugorcontentbasename/"
-
-[taxonomies]
-tag = "tags"
-category = "categories"

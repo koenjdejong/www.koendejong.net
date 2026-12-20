@@ -1,4 +1,4 @@
-Sitemap: {{ .Site.BaseURL }}/sitemap.xml
+Sitemap: {{ "sitemap.xml" | absURL }}
 
 User-agent: *
 Allow: /
