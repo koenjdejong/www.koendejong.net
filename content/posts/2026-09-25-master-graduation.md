@@ -7,9 +7,13 @@ featured: true
 date: 2026-09-25
 images:
   header:
-    src: ""
-    alt: ""
-    caption: ""
+    src: "/img/posts/master-graduation/presenting.jpg"
+    alt: "Koen pointing at the challenge and proof slide during his thesis defense"
+    caption: "Explaining the challenge and proof step during my defense"
+  content:
+    src: "/img/posts/master-graduation/signing.jpg"
+    alt: "Koen signing a document under the title slide of his thesis presentation"
+    caption: "Defense day, September 25, 2026"
 ---
 
 On September 25, 2026 I finished my MSc in Computer Science (specializing in Cybersecurity) at the [University of Twente](https://www.utwente.nl/), in collaboration with [TNO](https://www.tno.nl/en/). The title: *Auditable Data Quality Proofs for Secure Multi-Party Computation*. The paper, code, and benchmarks are on GitHub: [koenjdejong/zk-data-quality](https://github.com/koenjdejong/zk-data-quality).

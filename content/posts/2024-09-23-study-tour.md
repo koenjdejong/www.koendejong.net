@@ -3,7 +3,7 @@ title: "Study Tour Ascend"
 subtitle: "My journey to Australia and Japan, visiting companies and universities to learn about cultural differences and interconnected technologies."
 slug: "study-tour"
 draft: false
-featured: true
+featured: false
 date: 2024-09-23
 images:
   thumbnail:
